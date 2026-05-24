@@ -270,7 +270,20 @@
   }
 
   /* ----------------------------------------------------
-     8. Topbar — add .is-scrolled class after a few px
+     8. Hero — clip-path full-bleed reveal on page load
+     ---------------------------------------------------- */
+  const heroSection = document.querySelector(".hero");
+  if (heroSection) {
+    const revealHero = () => setTimeout(() => heroSection.classList.add("loaded"), 260);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", revealHero);
+    } else {
+      revealHero();
+    }
+  }
+
+  /* ----------------------------------------------------
+     9. Topbar — add .is-scrolled class after a few px
      ---------------------------------------------------- */
   const topbar = document.getElementById("topbar");
   if (topbar) {
